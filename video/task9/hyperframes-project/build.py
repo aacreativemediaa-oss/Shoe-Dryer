@@ -54,8 +54,11 @@ s = s.replace('data-duration="44.6"', f'data-duration="{TOTAL}"').replace("st + 
 
 # ---------- captions basic 20px (hook sentences 1-2 not captioned) ----------
 TX = json.load(open(os.path.join(HERE, "tx.json")))
-FIX = {"bit": "beg"}
+FIX = {"bit": "beg", "celcius": "celsius"}
 sents = [[[x[0], x[1], FIX.get(x[2].strip(), x[2].strip())] for x in seg["w"]] for seg in TX][2:]
+for sw in sents:
+    if sw[-1][2][-1] not in ".?!,":
+        sw[-1][2] += "."
 KEY = {"topi,", "helmet,", "stokin", "baju", "mudah", "200w", "sahaja", "10", "sen", "jimat", "rumah,", "travel", "kompak", "bag",
        "48", "lock", "rosak", "laris", "laju", "sold", "out", "beg", "kuning", "check", "terus"}
 chunks = []
@@ -69,21 +72,17 @@ for ci, c in enumerate(chunks):
     en = min(chunks[ci + 1][0][0] if ci + 1 < len(chunks) else c[-1][1] + 0.6, TOTAL)
     spans = []
     for wi, w in enumerate(c):
-        cls = "cw key" if w[2].lower() in KEY else "cw"
-        spans.append(f'<span class="{cls}" id="w{ci}_{wi}">{html.escape(w[2].rstrip(",.?").upper())}</span>')
-        cap_js.append(f'tl.set("#w{ci}_{wi}", {{ className: "{cls} on" }}, {w[0]:.3f});')
+        spans.append(f'<span class="cw" id="w{ci}_{wi}">{html.escape(w[2])}</span>')
     cap_html.append(f'<div class="cap clip" id="cap{ci}" data-start="{st:.3f}" data-duration="{en - st:.3f}">' + " ".join(spans) + "</div>")
 s = re.sub(r"\n      <!--CAPTIONS-->.*?<!--/CAPTIONS-->", "", s, flags=re.S)
 s = s.replace("      <!-- AUDIO:", "      <!--CAPTIONS-->\n      " + "\n      ".join(cap_html) + "\n      <!--/CAPTIONS-->\n\n      <!-- AUDIO:")
 s = re.sub(r"\n      /\*CAPJS\*/.*?/\*/CAPJS\*/", "", s, flags=re.S)
 s = s.replace("      /* explicit clip visibility", "      /*CAPJS*/\n      " + "\n      ".join(cap_js) + "\n      /*/CAPJS*/\n\n      /* explicit clip visibility")
 if ".cap {" not in s:
-    s = s.replace("    </style>", """      /* captions basic: 20px Anton, black stroke, active word yellow, keyword green */
+    s = s.replace("    </style>", """      /* captions basic: 20px Anton, white with black stroke only, sentence case */
       .cap { position: absolute; top: 1150px; bottom: auto; left: 140px; right: 140px; height: auto; text-align: center;
              font-family: "Anton", sans-serif; font-size: 20px; line-height: 1.3; letter-spacing: 0.02em; }
       .cw { color: #fff; -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 0 0 6px rgba(0,0,0,0.95), 0 2px 10px rgba(0,0,0,0.8); }
-      .cw.key { color: var(--neon); }
-      .cw.on { color: var(--yellow); }
     </style>""")
 
 # ---------- SFX (Format D volumes) ----------
