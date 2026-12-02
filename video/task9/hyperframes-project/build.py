@@ -79,9 +79,9 @@ s = s.replace("      <!-- AUDIO:", "      <!--CAPTIONS-->\n      " + "\n      ".
 s = re.sub(r"\n      /\*CAPJS\*/.*?/\*/CAPJS\*/", "", s, flags=re.S)
 s = s.replace("      /* explicit clip visibility", "      /*CAPJS*/\n      " + "\n      ".join(cap_js) + "\n      /*/CAPJS*/\n\n      /* explicit clip visibility")
 if ".cap {" not in s:
-    s = s.replace("    </style>", """      /* captions basic: 20px Anton, white with black stroke only, sentence case */
+    s = s.replace("    </style>", """      /* captions basic: 25px Anton, white with black stroke only, sentence case */
       .cap { position: absolute; top: 1150px; bottom: auto; left: 140px; right: 140px; height: auto; text-align: center;
-             font-family: "Anton", sans-serif; font-size: 20px; line-height: 1.3; letter-spacing: 0.02em; }
+             font-family: "Anton", sans-serif; font-size: 25px; line-height: 1.3; letter-spacing: 0.02em; }
       .cw { color: #fff; -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 0 0 6px rgba(0,0,0,0.95), 0 2px 10px rgba(0,0,0,0.8); }
     </style>""")
 
