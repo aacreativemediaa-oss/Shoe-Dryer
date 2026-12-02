@@ -107,3 +107,8 @@ Rujukan pelaksanaan: `video/task8/hyperframes-project/index.html`.
 
 Nota semakan SSIM: video asal Pismire boleh jadi VFR (cth. 60.05fps). Tukar video asal ke CFR 60fps dahulu
 (`-vsync cfr -r 60`) dan bandingkan ikut indeks frame (`setpts=N/60/TB`); kalau tidak, frame lari 1 dan SSIM nampak rendah.
+
+## Captions basic dalam Format D (diluluskan – Task 9)
+- Bila diminta "captions basic": Anton **25px**, **putih dengan stroke hitam sahaja** (tiada warna aktif/kata kunci),
+  **huruf biasa macam ayat** dengan tanda baca (cth. "Pengering kasut ni memang berbaloi."), tengah skrin (top ~1150px).
+- Ayat hook tidak diberi caption. Rujukan: `video/task9/hyperframes-project/`.
