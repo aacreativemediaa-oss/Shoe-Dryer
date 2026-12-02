@@ -97,3 +97,13 @@ Diukur dari video contoh (kanvas 1080x1920; saiz font dikira dari tinggi huruf: 
 - Footage dimainkan lama pada kelajuan asal (pilih shot yang cukup panjang; elak slow-mo).
 - **Tiada close-up**: pilih shot lebar/medium; tiada punch-in/zoom pada footage (hanya flash lembut pada cut).
 - Panjang setiap point ~4.5–5.5s (hook ~3s) — footage yang lama, bukan point yang dipanjangkan.
+
+## Format D – hook + pills sahaja (TERKINI, ikut PDF "Format Edit Video Pismire (Terkini)")
+Bila video dah siap diedit (ada VO) dan diminta hook & pills sahaja: ikut PDF tersebut sepenuhnya
+(headline 72px stroke 8px, sub-hook pink 40px, pill Montserrat 900 35px dengan ikon bulat 50px, pill beg kuning 40px
+hanya bila VO sebut "beg kuning"; video asal tidak dipotong/zoom/kilatan; SFX ikut jadual volume PDF, pop 0.11;
+hantar contoh gambar dan tunggu "ok" sebelum render; output ~22 Mbps 2-pass, 60fps, muat naik melalui Git LFS).
+Rujukan pelaksanaan: `video/task8/hyperframes-project/index.html`.
+
+Nota semakan SSIM: video asal Pismire boleh jadi VFR (cth. 60.05fps). Tukar video asal ke CFR 60fps dahulu
+(`-vsync cfr -r 60`) dan bandingkan ikut indeks frame (`setpts=N/60/TB`); kalau tidak, frame lari 1 dan SSIM nampak rendah.
