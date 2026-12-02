@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Format D (Pismire, terkini): headline hook 72px, sub-hook 40px, pill 35px, pill CTA 40px */
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/mont900.woff2") format("woff2"); font-weight: 900; }
+      :root { --pink: #ff2e7e; --neon: #c6ff00; --yellow: #ffd400; --red: #ff3b30; --white: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      video.clip { width: 1080px; height: 1920px; object-fit: cover; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+
+      /* hook */
+      #hook { position: absolute; left: 60px; right: 60px; top: 230px; text-align: center; }
+      .hl { font-family: "Anton", sans-serif; font-size: 72px; line-height: 1.05; text-transform: uppercase; color: var(--white);
+            -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+      .hl .l2 { color: var(--yellow); }
+      #subhook { display: inline-block; margin-top: 18px; background: var(--pink); color: #fff; font-family: "Anton", sans-serif; font-size: 40px;
+                 text-transform: uppercase; padding: 8px 24px 12px; border-radius: 10px; box-shadow: 6px 6px 0 rgba(0,0,0,0.85); }
+
+      /* pills: one centred row at top 230, wraps only when needed */
+      .pills { position: absolute; left: 50px; right: 50px; top: 230px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+      .pill { display: inline-flex; align-items: center; gap: 14px; background: var(--white); color: #111; font-family: "Montserrat", sans-serif;
+              font-weight: 900; font-size: 35px; line-height: 1; padding: 8px 26px 8px 8px; border-radius: 999px; white-space: nowrap;
+              box-shadow: 0 6px 0 rgba(0,0,0,0.6); }
+      .pill .ic { width: 50px; height: 50px; border-radius: 50%; background: var(--neon); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+      .pill .ic svg { width: 30px; height: 30px; }
+      .pill.red { background: var(--red); color: #fff; }
+      .pill.red .ic { background: #fff; }
+
+      /* CTA beg kuning: bottom-left, pill at top 1250 centred ~x300, arrow under it */
+      #begWrap { position: absolute; left: 300px; top: 1250px; width: 0; }
+      #begPill { position: absolute; left: -210px; width: 420px; text-align: center; }
+      #begPill span { display: inline-block; background: var(--yellow); color: #111; font-family: "Anton", sans-serif; font-size: 40px; text-transform: uppercase;
+                      padding: 8px 26px 12px; border-radius: 12px; box-shadow: 0 6px 0 rgba(0,0,0,0.7); white-space: nowrap; }
+      #begArrow { position: absolute; left: -40px; top: 92px; width: 80px; height: 110px; }
+      /* captions basic: 20px Anton, black stroke, active word yellow, keyword green */
+      .cap { position: absolute; top: 1150px; bottom: auto; left: 140px; right: 140px; height: auto; text-align: center;
+             font-family: "Anton", sans-serif; font-size: 20px; line-height: 1.3; letter-spacing: 0.02em; }
+      .cw { color: #fff; -webkit-text-stroke: 4px #000; paint-order: stroke fill; text-shadow: 0 0 6px rgba(0,0,0,0.95), 0 2px 10px rgba(0,0,0,0.8); }
+      .cw.key { color: var(--neon); }
+      .cw.on { color: var(--yellow); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="37.13" data-width="1080" data-height="1920" data-fps="60">
+      <!-- original edited video: not cut, no zoom, no flash -->
+      <video id="v0" class="clip" src="assets/video/src.mp4" data-start="0" data-duration="37.13" data-media-start="0" muted playsinline></video>
+
+      <!-- HOOK: sentence 1, visible from frame 0 -->
+      <div id="gHook" class="layer clip" data-start="0" data-duration="3.36">
+        <div id="hook">
+          <div id="hl" class="hl">Pengering kasut portable<br /><span class="l2">baru restock!</span></div>
+          <div><span id="subhook">Bukan setakat kasut je!</span></div>
+        </div>
+      </div>
+
+      <!-- PILL GROUPS -->
+      <div id="g1" class="layer clip" data-start="3.36" data-duration="7.00"><div class="pills">
+        <span class="pill" id="a1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TOPI</span>
+        <span class="pill" id="a2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>HELMET</span>
+        <span class="pill" id="a3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>STOKIN</span>
+        <span class="pill" id="a4"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>BAJU</span>
+        <span class="pill" id="a5"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MUDAH GILA</span>
+      </div></div>
+      <div id="g2" class="layer clip" data-start="10.36" data-duration="6.90"><div class="pills">
+        <span class="pill" id="b1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M17 3 L7 17 H14 L12 27 L23 12 H16 Z" fill="#111"/></svg></span>POWER 200W SAHAJA</span>
+        <span class="pill" id="b2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1 JAM &plusmn; 10 SEN</span>
+        <span class="pill" id="b3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>JIMAT SANGAT</span>
+      </div></div>
+      <div id="g3" class="layer clip" data-start="17.26" data-duration="6.68"><div class="pills">
+        <span class="pill" id="c1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>GUNA KAT RUMAH</span>
+        <span class="pill" id="c2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SENANG BAWA TRAVEL</span>
+        <span class="pill" id="c3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SAIZ KOMPAK</span>
+        <span class="pill" id="c4"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MUDAH SIMPAN DALAM BAG</span>
+      </div></div>
+      <div id="g4" class="layer clip" data-start="23.94" data-duration="5.58"><div class="pills">
+        <span class="pill" id="d1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SUHU LOCK 48&deg;C</span>
+        <span class="pill" id="d2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>KAIN TAK ROSAK</span>
+      </div></div>
+      <div id="g5" class="layer clip" data-start="29.52" data-duration="3.88"><div class="pills">
+        <span class="pill red" id="f1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M15 3 L28 26 H2 Z" fill="#ff3b30"/><rect x="13.5" y="10" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="15" cy="22" r="1.8" fill="#fff"/></svg></span>BARANG TENGAH LARIS</span>
+        <span class="pill red" id="f2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M15 3 L28 26 H2 Z" fill="#ff3b30"/><rect x="13.5" y="10" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="15" cy="22" r="1.8" fill="#fff"/></svg></span>STOK GERAK LAJU</span>
+        <span class="pill red" id="f3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M15 3 L28 26 H2 Z" fill="#ff3b30"/><rect x="13.5" y="10" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="15" cy="22" r="1.8" fill="#fff"/></svg></span>SEBELUM SOLD OUT</span>
+      </div></div>
+      <div id="g6" class="layer clip" data-start="33.4" data-duration="3.73"><div class="pills">
+        <span class="pill" id="h1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CHECK OUT TERUS</span>
+      </div></div>
+
+      <!-- CTA beg kuning (VO: "tekan beg kuning") -->
+      <div id="gBeg" class="layer clip" data-start="34.3" data-duration="2.83">
+        <div id="begWrap">
+          <div id="begPill"><span>Tekan beg kuning</span></div>
+          <svg id="begArrow" viewBox="0 0 80 110"><path d="M40 6 V78" stroke="#ffd400" stroke-width="16" stroke-linecap="round"/><path d="M12 62 L40 96 L68 62" fill="none" stroke="#ffd400" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!--CAPTIONS-->
+      <div class="cap clip" id="cap0" data-start="3.360" data-duration="3.140"><span class="cw" id="w0_0">TAPI</span> <span class="cw key" id="w0_1">TOPI</span> <span class="cw key" id="w0_2">HELMET</span> <span class="cw key" id="w0_3">STOKIN</span></div>
+      <div class="cap clip" id="cap1" data-start="6.500" data-duration="1.480"><span class="cw" id="w1_0">DAN</span> <span class="cw key" id="w1_1">BAJU</span> <span class="cw" id="w1_2">SEKALI</span> <span class="cw" id="w1_3">PUN</span></div>
+      <div class="cap clip" id="cap2" data-start="7.980" data-duration="0.900"><span class="cw" id="w2_0">BOLEH</span> <span class="cw" id="w2_1">KERINGKAN</span> <span class="cw" id="w2_2">JUGA</span></div>
+      <div class="cap clip" id="cap3" data-start="8.880" data-duration="1.480"><span class="cw" id="w3_0">MEMANG</span> <span class="cw key" id="w3_1">MUDAH</span> <span class="cw" id="w3_2">GILA</span> <span class="cw" id="w3_3">KAN</span></div>
+      <div class="cap clip" id="cap4" data-start="10.360" data-duration="1.280"><span class="cw" id="w4_0">POWER</span> <span class="cw" id="w4_1">DIA</span> <span class="cw" id="w4_2">CUMA</span></div>
+      <div class="cap clip" id="cap5" data-start="11.640" data-duration="1.040"><span class="cw key" id="w5_0">200W</span> <span class="cw key" id="w5_1">SAHAJA</span> <span class="cw" id="w5_2">TAU</span></div>
+      <div class="cap clip" id="cap6" data-start="12.680" data-duration="1.520"><span class="cw" id="w6_0">JADI</span> <span class="cw" id="w6_1">SATU</span> <span class="cw" id="w6_2">JAM</span> <span class="cw" id="w6_3">KORANG</span> <span class="cw" id="w6_4">GUNA</span></div>
+      <div class="cap clip" id="cap7" data-start="14.200" data-duration="1.280"><span class="cw" id="w7_0">KOS</span> <span class="cw" id="w7_1">ELEKTRIK</span> <span class="cw" id="w7_2">LEBIH</span> <span class="cw" id="w7_3">KURANG</span></div>
+      <div class="cap clip" id="cap8" data-start="15.480" data-duration="0.540"><span class="cw key" id="w8_0">10</span> <span class="cw key" id="w8_1">SEN</span> <span class="cw" id="w8_2">JE</span></div>
+      <div class="cap clip" id="cap9" data-start="16.020" data-duration="1.240"><span class="cw" id="w9_0">MEMANG</span> <span class="cw key" id="w9_1">JIMAT</span> <span class="cw" id="w9_2">SANGAT</span> <span class="cw" id="w9_3">KAN</span></div>
+      <div class="cap clip" id="cap10" data-start="17.260" data-duration="0.840"><span class="cw" id="w10_0">NAK</span> <span class="cw" id="w10_1">GUNA</span> <span class="cw" id="w10_2">KAT</span></div>
+      <div class="cap clip" id="cap11" data-start="18.100" data-duration="0.980"><span class="cw key" id="w11_0">RUMAH</span> <span class="cw" id="w11_1">BOLEH</span> <span class="cw" id="w11_2">JE</span></div>
+      <div class="cap clip" id="cap12" data-start="19.080" data-duration="0.780"><span class="cw" id="w12_0">NAK</span> <span class="cw" id="w12_1">BAWA</span> <span class="cw" id="w12_2">PERGI</span></div>
+      <div class="cap clip" id="cap13" data-start="19.860" data-duration="1.340"><span class="cw key" id="w13_0">TRAVEL</span> <span class="cw" id="w13_1">PUN</span> <span class="cw" id="w13_2">SENANG</span></div>
+      <div class="cap clip" id="cap14" data-start="21.200" data-duration="0.560"><span class="cw" id="w14_0">SEBAB</span> <span class="cw" id="w14_1">SAIZ</span> <span class="cw" id="w14_2">DIA</span></div>
+      <div class="cap clip" id="cap15" data-start="21.760" data-duration="0.680"><span class="cw key" id="w15_0">KOMPAK</span> <span class="cw" id="w15_1">MACAM</span> <span class="cw" id="w15_2">NI</span></div>
+      <div class="cap clip" id="cap16" data-start="22.440" data-duration="0.880"><span class="cw key" id="w16_0">MUDAH</span> <span class="cw" id="w16_1">KORANG</span> <span class="cw" id="w16_2">NAK</span></div>
+      <div class="cap clip" id="cap17" data-start="23.320" data-duration="0.620"><span class="cw" id="w17_0">SIMPAN</span> <span class="cw" id="w17_1">DALAM</span> <span class="cw key" id="w17_2">BAG</span></div>
+      <div class="cap clip" id="cap18" data-start="23.940" data-duration="1.200"><span class="cw" id="w18_0">DAN</span> <span class="cw" id="w18_1">KORANG</span> <span class="cw" id="w18_2">JANGAN</span> <span class="cw" id="w18_3">RISAU</span></div>
+      <div class="cap clip" id="cap19" data-start="25.140" data-duration="0.960"><span class="cw" id="w19_0">SUHU</span> <span class="cw" id="w19_1">DIA</span> <span class="cw" id="w19_2">DAH</span> <span class="cw key" id="w19_3">LOCK</span> <span class="cw" id="w19_4">PADA</span></div>
+      <div class="cap clip" id="cap20" data-start="26.100" data-duration="1.180"><span class="cw key" id="w20_0">48</span> <span class="cw" id="w20_1">DARJAH</span> <span class="cw" id="w20_2">CELCIUS</span> <span class="cw" id="w20_3">TAU</span></div>
+      <div class="cap clip" id="cap21" data-start="27.280" data-duration="1.360"><span class="cw" id="w21_0">SO</span> <span class="cw" id="w21_1">MATERIAL</span> <span class="cw" id="w21_2">KAIN</span> <span class="cw" id="w21_3">KORANG</span> <span class="cw" id="w21_4">TU</span></div>
+      <div class="cap clip" id="cap22" data-start="28.640" data-duration="0.880"><span class="cw" id="w22_0">MEMANG</span> <span class="cw" id="w22_1">TAKKAN</span> <span class="cw key" id="w22_2">ROSAK</span> <span class="cw" id="w22_3">PUNYA</span></div>
+      <div class="cap clip" id="cap23" data-start="29.520" data-duration="1.320"><span class="cw" id="w23_0">BARANG</span> <span class="cw" id="w23_1">TENGAH</span> <span class="cw key" id="w23_2">LARIS</span> <span class="cw" id="w23_3">NI</span></div>
+      <div class="cap clip" id="cap24" data-start="30.840" data-duration="1.340"><span class="cw" id="w24_0">STOK</span> <span class="cw" id="w24_1">MEMANG</span> <span class="cw" id="w24_2">GERAK</span> <span class="cw key" id="w24_3">LAJU</span> <span class="cw" id="w24_4">TAU</span></div>
+      <div class="cap clip" id="cap25" data-start="32.180" data-duration="1.220"><span class="cw" id="w25_0">SO</span> <span class="cw" id="w25_1">SEBELUM</span> <span class="cw key" id="w25_2">SOLD</span> <span class="cw key" id="w25_3">OUT</span> <span class="cw" id="w25_4">LAGI</span></div>
+      <div class="cap clip" id="cap26" data-start="33.400" data-duration="1.420"><span class="cw" id="w26_0">KORANG</span> <span class="cw" id="w26_1">TEKAN</span> <span class="cw key" id="w26_2">BEG</span> <span class="cw key" id="w26_3">KUNING</span></div>
+      <div class="cap clip" id="cap27" data-start="34.820" data-duration="1.420"><span class="cw key" id="w27_0">CHECK</span> <span class="cw key" id="w27_1">OUT</span> <span class="cw key" id="w27_2">TERUS</span></div>
+      <!--/CAPTIONS-->
+
+      <!-- AUDIO: original VO 100% untouched; SFX always below VO -->
+      <audio id="vo" src="assets/vo.m4a" data-start="0" data-duration="37.13" data-volume="1"></audio>
+      <audio id="s0" src="assets/sfx/impact.wav" data-start="0.0" data-duration="1.2" data-volume="0.035"></audio>
+      <audio id="s1" src="assets/sfx/whoosh.wav" data-start="2.06" data-duration="0.55" data-volume="0.07"></audio>
+      <audio id="s2" src="assets/sfx/whoosh.wav" data-start="34.3" data-duration="0.55" data-volume="0.07"></audio>
+      <audio id="s3" src="assets/sfx/swipe.wav" data-start="3.562" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s4" src="assets/sfx/swipe.wav" data-start="5.847" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s5" src="assets/sfx/swipe.wav" data-start="7.014" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s6" src="assets/sfx/swipe.wav" data-start="12.948" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s7" src="assets/sfx/swipe.wav" data-start="15.948" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s8" src="assets/sfx/swipe.wav" data-start="17.965" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s9" src="assets/sfx/swipe.wav" data-start="19.18" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s10" src="assets/sfx/swipe.wav" data-start="24.596" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s11" src="assets/sfx/swipe.wav" data-start="29.546" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s12" src="assets/sfx/swipe.wav" data-start="32.27" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s13" src="assets/sfx/swipe.wav" data-start="34.103" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s14" src="assets/sfx/pop.wav" data-start="3.9" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s15" src="assets/sfx/pop.wav" data-start="4.54" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s16" src="assets/sfx/pop.wav" data-start="5.58" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s17" src="assets/sfx/pop.wav" data-start="6.74" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s18" src="assets/sfx/pop.wav" data-start="9.7" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s19" src="assets/sfx/pop.wav" data-start="11.64" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s20" src="assets/sfx/pop.wav" data-start="15.48" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s21" src="assets/sfx/pop.wav" data-start="16.56" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s22" src="assets/sfx/pop.wav" data-start="18.1" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s23" src="assets/sfx/pop.wav" data-start="19.86" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s24" src="assets/sfx/pop.wav" data-start="21.76" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s25" src="assets/sfx/pop.wav" data-start="23.32" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s26" src="assets/sfx/pop.wav" data-start="26.1" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s27" src="assets/sfx/pop.wav" data-start="29.06" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s28" src="assets/sfx/pop.wav" data-start="30.44" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s29" src="assets/sfx/pop.wav" data-start="31.8" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s30" src="assets/sfx/pop.wav" data-start="32.56" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s31" src="assets/sfx/pop.wav" data-start="34.82" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s32" src="assets/sfx/pop.wav" data-start="34.3" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s33" src="assets/sfx/zap.wav" data-start="30.44" data-duration="0.22" data-volume="0.05"></audio>
+      <audio id="s34" src="assets/sfx/zap.wav" data-start="31.8" data-duration="0.22" data-volume="0.05"></audio>
+      <audio id="s35" src="assets/sfx/zap.wav" data-start="32.56" data-duration="0.22" data-volume="0.05"></audio>
+      <audio id="s36" src="assets/sfx/kaching.wav" data-start="16.56" data-duration="1.3" data-volume="0.09"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const pop = (s, t) => tl.from(s, { scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.4)" }, t);
+
+      /* hook: zoom in from frame 0 + 0.3s screen shake; sub-hook enters from the left on "Boleh", pulses */
+      tl.fromTo("#hl", { scale: 1.7 }, { scale: 1, duration: 0.35, ease: "power4.out" }, 0);
+      tl.fromTo("#v0", { x: 0, y: 0 }, { x: 14, y: -8, duration: 0.05, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, 0);
+      tl.set("#v0", { x: 0, y: 0 }, 0.31);
+      tl.from("#subhook", { x: -900, duration: 0.3, ease: "power3.out" }, 2.06);
+      tl.to("#subhook", { scale: 1.08, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.4);
+
+      /* pills: each appears exactly on its word */
+      [["#a1", 3.9], ["#a2", 4.54], ["#a3", 5.58], ["#a4", 6.74], ["#a5", 9.7], ["#b1", 11.64], ["#b2", 15.48], ["#b3", 16.56], ["#c1", 18.1], ["#c2", 19.86], ["#c3", 21.76], ["#c4", 23.32], ["#d1", 26.1], ["#d2", 29.06], ["#f1", 30.44], ["#f2", 31.8], ["#f3", 32.56], ["#h1", 34.82]].forEach(([s, t]) => pop(s, t));
+
+      /* beg kuning */
+      pop("#begPill span", 34.3);
+      tl.from("#begArrow", { opacity: 0, duration: 0.15 }, 34.48);
+      tl.to("#begArrow", { y: 22, duration: 0.3, yoyo: true, repeat: 7, ease: "sine.inOut" }, 34.48);
+
+      /*CAPJS*/
+      tl.set("#w0_0", { className: "cw on" }, 3.360);
+      tl.set("#w0_1", { className: "cw key on" }, 3.900);
+      tl.set("#w0_2", { className: "cw key on" }, 4.540);
+      tl.set("#w0_3", { className: "cw key on" }, 5.580);
+      tl.set("#w1_0", { className: "cw on" }, 6.500);
+      tl.set("#w1_1", { className: "cw key on" }, 6.740);
+      tl.set("#w1_2", { className: "cw on" }, 7.540);
+      tl.set("#w1_3", { className: "cw on" }, 7.660);
+      tl.set("#w2_0", { className: "cw on" }, 7.980);
+      tl.set("#w2_1", { className: "cw on" }, 8.400);
+      tl.set("#w2_2", { className: "cw on" }, 8.740);
+      tl.set("#w3_0", { className: "cw on" }, 8.880);
+      tl.set("#w3_1", { className: "cw key on" }, 9.700);
+      tl.set("#w3_2", { className: "cw on" }, 9.960);
+      tl.set("#w3_3", { className: "cw on" }, 10.220);
+      tl.set("#w4_0", { className: "cw on" }, 10.360);
+      tl.set("#w4_1", { className: "cw on" }, 10.960);
+      tl.set("#w4_2", { className: "cw on" }, 11.260);
+      tl.set("#w5_0", { className: "cw key on" }, 11.640);
+      tl.set("#w5_1", { className: "cw key on" }, 12.180);
+      tl.set("#w5_2", { className: "cw on" }, 12.520);
+      tl.set("#w6_0", { className: "cw on" }, 12.680);
+      tl.set("#w6_1", { className: "cw on" }, 13.140);
+      tl.set("#w6_2", { className: "cw on" }, 13.380);
+      tl.set("#w6_3", { className: "cw on" }, 13.620);
+      tl.set("#w6_4", { className: "cw on" }, 13.840);
+      tl.set("#w7_0", { className: "cw on" }, 14.200);
+      tl.set("#w7_1", { className: "cw on" }, 14.620);
+      tl.set("#w7_2", { className: "cw on" }, 15.080);
+      tl.set("#w7_3", { className: "cw on" }, 15.180);
+      tl.set("#w8_0", { className: "cw key on" }, 15.480);
+      tl.set("#w8_1", { className: "cw key on" }, 15.580);
+      tl.set("#w8_2", { className: "cw on" }, 15.880);
+      tl.set("#w9_0", { className: "cw on" }, 16.020);
+      tl.set("#w9_1", { className: "cw key on" }, 16.560);
+      tl.set("#w9_2", { className: "cw on" }, 16.800);
+      tl.set("#w9_3", { className: "cw on" }, 17.020);
+      tl.set("#w10_0", { className: "cw on" }, 17.260);
+      tl.set("#w10_1", { className: "cw on" }, 17.740);
+      tl.set("#w10_2", { className: "cw on" }, 18.040);
+      tl.set("#w11_0", { className: "cw key on" }, 18.100);
+      tl.set("#w11_1", { className: "cw on" }, 18.520);
+      tl.set("#w11_2", { className: "cw on" }, 18.900);
+      tl.set("#w12_0", { className: "cw on" }, 19.080);
+      tl.set("#w12_1", { className: "cw on" }, 19.540);
+      tl.set("#w12_2", { className: "cw on" }, 19.720);
+      tl.set("#w13_0", { className: "cw key on" }, 19.860);
+      tl.set("#w13_1", { className: "cw on" }, 20.200);
+      tl.set("#w13_2", { className: "cw on" }, 20.720);
+      tl.set("#w14_0", { className: "cw on" }, 21.200);
+      tl.set("#w14_1", { className: "cw on" }, 21.460);
+      tl.set("#w14_2", { className: "cw on" }, 21.640);
+      tl.set("#w15_0", { className: "cw key on" }, 21.760);
+      tl.set("#w15_1", { className: "cw on" }, 22.080);
+      tl.set("#w15_2", { className: "cw on" }, 22.260);
+      tl.set("#w16_0", { className: "cw key on" }, 22.440);
+      tl.set("#w16_1", { className: "cw on" }, 23.080);
+      tl.set("#w16_2", { className: "cw on" }, 23.260);
+      tl.set("#w17_0", { className: "cw on" }, 23.320);
+      tl.set("#w17_1", { className: "cw on" }, 23.600);
+      tl.set("#w17_2", { className: "cw key on" }, 23.740);
+      tl.set("#w18_0", { className: "cw on" }, 23.940);
+      tl.set("#w18_1", { className: "cw on" }, 24.340);
+      tl.set("#w18_2", { className: "cw on" }, 24.640);
+      tl.set("#w18_3", { className: "cw on" }, 24.720);
+      tl.set("#w19_0", { className: "cw on" }, 25.140);
+      tl.set("#w19_1", { className: "cw on" }, 25.620);
+      tl.set("#w19_2", { className: "cw on" }, 25.740);
+      tl.set("#w19_3", { className: "cw key on" }, 25.820);
+      tl.set("#w19_4", { className: "cw on" }, 26.000);
+      tl.set("#w20_0", { className: "cw key on" }, 26.100);
+      tl.set("#w20_1", { className: "cw on" }, 26.360);
+      tl.set("#w20_2", { className: "cw on" }, 26.760);
+      tl.set("#w20_3", { className: "cw on" }, 27.120);
+      tl.set("#w21_0", { className: "cw on" }, 27.280);
+      tl.set("#w21_1", { className: "cw on" }, 27.740);
+      tl.set("#w21_2", { className: "cw on" }, 28.040);
+      tl.set("#w21_3", { className: "cw on" }, 28.280);
+      tl.set("#w21_4", { className: "cw on" }, 28.540);
+      tl.set("#w22_0", { className: "cw on" }, 28.640);
+      tl.set("#w22_1", { className: "cw on" }, 28.800);
+      tl.set("#w22_2", { className: "cw key on" }, 29.060);
+      tl.set("#w22_3", { className: "cw on" }, 29.400);
+      tl.set("#w23_0", { className: "cw on" }, 29.520);
+      tl.set("#w23_1", { className: "cw on" }, 30.240);
+      tl.set("#w23_2", { className: "cw key on" }, 30.440);
+      tl.set("#w23_3", { className: "cw on" }, 30.720);
+      tl.set("#w24_0", { className: "cw on" }, 30.840);
+      tl.set("#w24_1", { className: "cw on" }, 31.440);
+      tl.set("#w24_2", { className: "cw on" }, 31.560);
+      tl.set("#w24_3", { className: "cw key on" }, 31.800);
+      tl.set("#w24_4", { className: "cw on" }, 32.040);
+      tl.set("#w25_0", { className: "cw on" }, 32.180);
+      tl.set("#w25_1", { className: "cw on" }, 32.560);
+      tl.set("#w25_2", { className: "cw key on" }, 32.920);
+      tl.set("#w25_3", { className: "cw key on" }, 33.040);
+      tl.set("#w25_4", { className: "cw on" }, 33.200);
+      tl.set("#w26_0", { className: "cw on" }, 33.400);
+      tl.set("#w26_1", { className: "cw on" }, 34.080);
+      tl.set("#w26_2", { className: "cw key on" }, 34.280);
+      tl.set("#w26_3", { className: "cw key on" }, 34.400);
+      tl.set("#w27_0", { className: "cw key on" }, 34.820);
+      tl.set("#w27_1", { className: "cw key on" }, 35.260);
+      tl.set("#w27_2", { className: "cw key on" }, 35.420);
+      /*/CAPJS*/
+
+      /* explicit clip visibility (render-path independent) */
+      document.querySelectorAll("#root [data-start]:not(video):not(audio)").forEach((el) => {
+        const st = parseFloat(el.dataset.start), du = parseFloat(el.dataset.duration);
+        tl.set(el, { visibility: st > 0 ? "hidden" : "visible" }, 0);
+        if (st > 0) tl.set(el, { visibility: "visible" }, st);
+        if (st + du < 37.13 - 0.001) tl.set(el, { visibility: "hidden" }, st + du);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
