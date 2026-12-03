@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Format D (Pismire, terkini) – task 10: headline hook 72px (top 330), sub-hook 40px, pill 30px centred, pill CTA 40px */
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/mont900.woff2") format("woff2"); font-weight: 900; }
+      :root { --pink: #ff2e7e; --neon: #c6ff00; --yellow: #ffd400; --red: #ff3b30; --white: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      video.clip { width: 1080px; height: 1920px; object-fit: cover; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+
+      /* hook */
+      #hook { position: absolute; left: 60px; right: 60px; top: 330px; text-align: center; }
+      .hl { font-family: "Anton", sans-serif; font-size: 72px; line-height: 1.05; text-transform: uppercase; color: var(--white);
+            -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+      .hl .l2 { color: var(--yellow); }
+      #subhook { display: inline-block; margin-top: 18px; background: var(--pink); color: #fff; font-family: "Anton", sans-serif; font-size: 40px;
+                 text-transform: uppercase; padding: 8px 24px 12px; border-radius: 10px; box-shadow: 6px 6px 0 rgba(0,0,0,0.85); }
+
+      /* pills: one centred row at top 230, wraps only when needed */
+      .pills { position: absolute; left: 50px; right: 50px; top: 960px; transform: translateY(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      .pill { display: inline-flex; align-items: center; gap: 14px; background: var(--white); color: #111; font-family: "Montserrat", sans-serif;
+              font-weight: 900; font-size: 30px; line-height: 1; padding: 7px 22px 7px 7px; border-radius: 999px; white-space: nowrap;
+              box-shadow: 0 6px 0 rgba(0,0,0,0.6); }
+      .pill .ic { width: 43px; height: 43px; border-radius: 50%; background: var(--neon); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+      .pill .ic svg { width: 26px; height: 26px; }
+      .pill.red { background: var(--red); color: #fff; }
+      .pill.red .ic { background: #fff; }
+
+      /* CTA beg kuning: bottom-left, pill at top 1250 centred ~x300, arrow under it */
+      #begWrap { position: absolute; left: 300px; top: 1250px; width: 0; }
+      #begPill { position: absolute; left: -210px; width: 420px; text-align: center; }
+      #begPill span { display: inline-block; background: var(--yellow); color: #111; font-family: "Anton", sans-serif; font-size: 40px; text-transform: uppercase;
+                      padding: 8px 26px 12px; border-radius: 12px; box-shadow: 0 6px 0 rgba(0,0,0,0.7); white-space: nowrap; }
+      #begArrow { position: absolute; left: -40px; top: 92px; width: 80px; height: 110px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="53.78" data-width="1080" data-height="1920" data-fps="60">
+      <!-- original edited video: not cut, no zoom, no flash -->
+      <video id="v0" class="clip" src="assets/video/src.mp4" data-start="0" data-duration="53.78" data-media-start="0" muted playsinline></video>
+
+      <!-- HOOK: sentence 1, visible from frame 0 -->
+      <div id="gHook" class="layer clip" data-start="0" data-duration="4.26">
+        <div id="hook">
+          <div id="hl" class="hl">SPM dah habis,<br /><span class="l2">semua nak healing?</span></div>
+          <div><span id="subhook">Mak ayah pun dah plan!</span></div>
+        </div>
+      </div>
+
+      <!-- PILL GROUPS -->
+      <div id="grp1" class="layer clip" data-start="4.26" data-duration="4.62"><div class="pills">
+        <span class="pill" id="a1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>DALAM NEGARA</span>
+        <span class="pill" id="a2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>LUAR NEGARA</span>
+        <span class="pill" id="a3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>UMRAH</span>
+      </div></div>
+      <div id="grp2" class="layer clip" data-start="8.88" data-duration="4.02"><div class="pills">
+        <span class="pill" id="b1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>JANGAN LUPA BAWA</span>
+        <span class="pill" id="b2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PENGERING PORTABLE</span>
+      </div></div>
+      <div id="grp3" class="layer clip" data-start="12.9" data-duration="6.22"><div class="pills">
+        <span class="pill" id="c1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>KASUT SEPASANG JE</span>
+        <span class="pill" id="c2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>BAJU CUKUP-CUKUP</span>
+        <span class="pill" id="c3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>KERINGKAN ANYTIME</span>
+        <span class="pill" id="c4"><span class="ic"><svg viewBox="0 0 30 30"><path d="M17 3 L7 17 H14 L12 27 L23 12 H16 Z" fill="#111"/></svg></span>JANJI ADA PLUG</span>
+      </div></div>
+      <div id="grp4" class="layer clip" data-start="19.12" data-duration="4.28"><div class="pills">
+        <span class="pill" id="d1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>BAWA BUDAK KECIL</span>
+        <span class="pill red" id="d2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M15 3 L28 26 H2 Z" fill="#ff3b30"/><rect x="13.5" y="10" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="15" cy="22" r="1.8" fill="#fff"/></svg></span>TUMPAH AIR KAT SELUAR</span>
+      </div></div>
+      <div id="grp5" class="layer clip" data-start="23.4" data-duration="8.20"><div class="pills">
+        <span class="pill" id="e1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>DEKAT HOTEL PUN SENANG</span>
+        <span class="pill" id="e2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ADA TIMER</span>
+        <span class="pill" id="e3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MAKS 120 MINIT</span>
+        <span class="pill" id="e4"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>AUTO OFF</span>
+      </div></div>
+      <div id="grp6" class="layer clip" data-start="31.6" data-duration="7.92"><div class="pills">
+        <span class="pill" id="f1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>JUJUR JE</span>
+        <span class="pill" id="f2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TAKDE COP SIRIM</span>
+        <span class="pill" id="f3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>POS DIRECT DARI CHINA</span>
+      </div></div>
+      <div id="grp7" class="layer clip" data-start="39.52" data-duration="6.50"><div class="pills">
+        <span class="pill" id="k1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SUHU DIKUNCI 48&deg;C</span>
+        <span class="pill" id="k2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>KAIN &amp; KASUT TAK ROSAK</span>
+      </div></div>
+      <div id="grp8" class="layer clip" data-start="46.02" data-duration="3.60"><div class="pills">
+        <span class="pill" id="h1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>BARU RESTOCK</span>
+        <span class="pill red" id="h2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M15 3 L28 26 H2 Z" fill="#ff3b30"/><rect x="13.5" y="10" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="15" cy="22" r="1.8" fill="#fff"/></svg></span>STOK GERAK LAJU</span>
+        <span class="pill red" id="h3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M15 3 L28 26 H2 Z" fill="#ff3b30"/><rect x="13.5" y="10" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="15" cy="22" r="1.8" fill="#fff"/></svg></span>SEBELUM SOLD OUT</span>
+      </div></div>
+      <div id="grp9" class="layer clip" data-start="49.62" data-duration="4.16"><div class="pills">
+        <span class="pill" id="i1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CHECK OUT SEKARANG</span>
+      </div></div>
+
+      <!-- CTA beg kuning (VO: "tekan beg kuning") -->
+      <div id="gBeg" class="layer clip" data-start="50.54" data-duration="3.24">
+        <div id="begWrap">
+          <div id="begPill"><span>Tekan beg kuning</span></div>
+          <svg id="begArrow" viewBox="0 0 80 110"><path d="M40 6 V78" stroke="#ffd400" stroke-width="16" stroke-linecap="round"/><path d="M12 62 L40 96 L68 62" fill="none" stroke="#ffd400" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- AUDIO: original VO 100% untouched; SFX always below VO -->
+      <audio id="vo" src="assets/vo.m4a" data-start="0" data-duration="53.78" data-volume="1"></audio>
+      <audio id="s0" src="assets/sfx/impact.wav" data-start="0.0" data-duration="1.2" data-volume="0.035"></audio>
+      <audio id="s1" src="assets/sfx/whoosh.wav" data-start="2.16" data-duration="0.55" data-volume="0.07"></audio>
+      <audio id="s2" src="assets/sfx/whoosh.wav" data-start="50.54" data-duration="0.55" data-volume="0.07"></audio>
+      <audio id="s3" src="assets/sfx/swipe.wav" data-start="5.367" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s4" src="assets/sfx/swipe.wav" data-start="10.316" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s5" src="assets/sfx/swipe.wav" data-start="13.083" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s6" src="assets/sfx/swipe.wav" data-start="26.786" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s7" src="assets/sfx/swipe.wav" data-start="30.636" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s8" src="assets/sfx/swipe.wav" data-start="32.986" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s9" src="assets/sfx/swipe.wav" data-start="35.786" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s10" src="assets/sfx/swipe.wav" data-start="39.786" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s11" src="assets/sfx/swipe.wav" data-start="41.886" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s12" src="assets/sfx/swipe.wav" data-start="44.386" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s13" src="assets/sfx/swipe.wav" data-start="46.036" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s14" src="assets/sfx/swipe.wav" data-start="49.37" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s15" src="assets/sfx/swipe.wav" data-start="50.13" data-duration="0.3" data-volume="0.06"></audio>
+      <audio id="s16" src="assets/sfx/pop.wav" data-start="5.84" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s17" src="assets/sfx/pop.wav" data-start="6.84" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s18" src="assets/sfx/pop.wav" data-start="8.4" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s19" src="assets/sfx/pop.wav" data-start="11.06" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s20" src="assets/sfx/pop.wav" data-start="12.38" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s21" src="assets/sfx/pop.wav" data-start="14.8" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s22" src="assets/sfx/pop.wav" data-start="16.2" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s23" src="assets/sfx/pop.wav" data-start="17.58" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s24" src="assets/sfx/pop.wav" data-start="18.72" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s25" src="assets/sfx/pop.wav" data-start="20.16" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s26" src="assets/sfx/pop.wav" data-start="21.3" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s27" src="assets/sfx/pop.wav" data-start="24.36" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s28" src="assets/sfx/pop.wav" data-start="25.92" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s29" src="assets/sfx/pop.wav" data-start="28.96" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s30" src="assets/sfx/pop.wav" data-start="31.2" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s31" src="assets/sfx/pop.wav" data-start="32.18" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s32" src="assets/sfx/pop.wav" data-start="33.6" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s33" src="assets/sfx/pop.wav" data-start="38.56" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s34" src="assets/sfx/pop.wav" data-start="42.54" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s35" src="assets/sfx/pop.wav" data-start="45.54" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s36" src="assets/sfx/pop.wav" data-start="46.78" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s37" src="assets/sfx/pop.wav" data-start="48.08" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s38" src="assets/sfx/pop.wav" data-start="48.78" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s39" src="assets/sfx/pop.wav" data-start="51.4" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s40" src="assets/sfx/pop.wav" data-start="50.54" data-duration="0.12" data-volume="0.11"></audio>
+      <audio id="s41" src="assets/sfx/zap.wav" data-start="21.3" data-duration="0.22" data-volume="0.05"></audio>
+      <audio id="s42" src="assets/sfx/zap.wav" data-start="48.08" data-duration="0.22" data-volume="0.05"></audio>
+      <audio id="s43" src="assets/sfx/zap.wav" data-start="48.78" data-duration="0.22" data-volume="0.05"></audio>
+      <audio id="s44" src="assets/sfx/tick.wav" data-start="28.96" data-duration="0.05" data-volume="0.1"></audio>
+      <audio id="s45" src="assets/sfx/tick.wav" data-start="29.2" data-duration="0.05" data-volume="0.1"></audio>
+      <audio id="s46" src="assets/sfx/ding.wav" data-start="31.2" data-duration="1.3" data-volume="0.07"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const pop = (s, t) => tl.from(s, { scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.4)" }, t);
+
+      /* hook: zoom in from frame 0 + 0.3s screen shake; sub-hook enters from the left on "Boleh", pulses */
+      tl.fromTo("#hl", { scale: 1.7 }, { scale: 1, duration: 0.35, ease: "power4.out" }, 0);
+      tl.fromTo("#v0", { x: 0, y: 0 }, { x: 14, y: -8, duration: 0.05, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, 0);
+      tl.set("#v0", { x: 0, y: 0 }, 0.31);
+      tl.from("#subhook", { x: -900, duration: 0.3, ease: "power3.out" }, 2.16);
+      tl.to("#subhook", { scale: 1.08, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 2.50);
+
+      /* pills: each appears exactly on its word */
+      [["#a1", 5.84], ["#a2", 6.84], ["#a3", 8.4], ["#b1", 11.06], ["#b2", 12.38], ["#c1", 14.8], ["#c2", 16.2], ["#c3", 17.58], ["#c4", 18.72], ["#d1", 20.16], ["#d2", 21.3], ["#e1", 24.36], ["#e2", 25.92], ["#e3", 28.96], ["#e4", 31.2], ["#f1", 32.18], ["#f2", 33.6], ["#f3", 38.56], ["#k1", 42.54], ["#k2", 45.54], ["#h1", 46.78], ["#h2", 48.08], ["#h3", 48.78], ["#i1", 51.4]].forEach(([s, t]) => pop(s, t));
+
+      /* beg kuning */
+      pop("#begPill span", 50.54);
+      tl.from("#begArrow", { opacity: 0, duration: 0.15 }, 50.72);
+      tl.to("#begArrow", { y: 22, duration: 0.3, yoyo: true, repeat: 9, ease: "sine.inOut" }, 50.72);
+
+      /* explicit clip visibility (render-path independent) */
+      document.querySelectorAll("#root [data-start]:not(video):not(audio)").forEach((el) => {
+        const st = parseFloat(el.dataset.start), du = parseFloat(el.dataset.duration);
+        tl.set(el, { visibility: st > 0 ? "hidden" : "visible" }, 0);
+        if (st > 0) tl.set(el, { visibility: "visible" }, st);
+        if (st + du < 53.78 - 0.001) tl.set(el, { visibility: "hidden" }, st + du);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
