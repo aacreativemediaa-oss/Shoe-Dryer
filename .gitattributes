@@ -5,3 +5,4 @@ video/task11/*.mp4 filter=lfs diff=lfs merge=lfs -text
 video/task12/*.mp4 filter=lfs diff=lfs merge=lfs -text
 video/task13/*.mp4 filter=lfs diff=lfs merge=lfs -text
 video/task14/*.mp4 filter=lfs diff=lfs merge=lfs -text
+video/task16/*.mp4 filter=lfs diff=lfs merge=lfs -text
