@@ -63,9 +63,8 @@ lst = ", ".join(f'["#{p[0]}", {p[1]}]' for g in GROUPS for p in g[2])
 s = s[:a] + f"      [{lst}].forEach(([s, t]) => pop(s, t));" + s[b:]
 s = s.replace('data-duration="44.6"', f'data-duration="{TOTAL}"').replace("st + du < 44.6 - 0.001", f"st + du < {TOTAL} - 0.001")
 
-# ---------- SFX (Format D volumes) - user: no SFX for pills (incl. beg kuning pill) ----------
-A = [("impact", 0.0, 1.2, 0.035), ("whoosh", SUB_T, 0.55, 0.07)]
-A += [("swipe", round(c - 0.05, 3), 0.3, 0.06) for c in CUTS]
+# ---------- SFX: none (user: "Tak perlu sound effect untuk semua") - audio = original stream only ----------
+A = []
 s = re.sub(r'\n      <audio id="s\d+"[^\n]*', "", s)
 tags = "\n      ".join(f'<audio id="s{i}" src="assets/sfx/{f}.wav" data-start="{t}" data-duration="{d}" data-volume="{v}"></audio>' for i, (f, t, d, v) in enumerate(A))
 s = s.replace('data-volume="1"></audio>', 'data-volume="1"></audio>\n      ' + tags, 1)
