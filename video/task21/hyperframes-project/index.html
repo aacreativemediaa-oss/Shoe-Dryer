@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Format D (Pismire, terkini) – task 10: headline hook 72px (top 330), sub-hook 40px, pill 30px centred, pill CTA 40px */
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/mont900.woff2") format("woff2"); font-weight: 900; }
+      :root { --pink: #ff2e7e; --neon: #c6ff00; --yellow: #ffd400; --red: #ff3b30; --white: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; }
+      video.clip { width: 1080px; height: 1920px; object-fit: cover; }
+      .layer { position: absolute; inset: 0; pointer-events: none; }
+
+      /* hook */
+      #hook { position: absolute; left: 60px; right: 60px; top: 330px; text-align: center; }
+      .hl { font-family: "Anton", sans-serif; font-size: 72px; line-height: 1.05; text-transform: uppercase; color: var(--white);
+            -webkit-text-stroke: 8px #000; paint-order: stroke fill; }
+      .hl .l2 { color: var(--yellow); }
+      #subhook { display: inline-block; margin-top: 18px; background: var(--pink); color: #fff; font-family: "Anton", sans-serif; font-size: 40px;
+                 text-transform: uppercase; padding: 8px 24px 12px; border-radius: 10px; box-shadow: 6px 6px 0 rgba(0,0,0,0.85); }
+
+      /* pills: one centred row at top 230, wraps only when needed */
+      .pills { position: absolute; left: 50px; right: 50px; top: 670px; transform: translateY(-50%); display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+      .pill { display: inline-flex; align-items: center; gap: 14px; background: var(--white); color: #111; font-family: "Montserrat", sans-serif;
+              font-weight: 900; font-size: 30px; line-height: 1; padding: 7px 22px 7px 7px; border-radius: 999px; white-space: nowrap;
+              box-shadow: 0 6px 0 rgba(0,0,0,0.6); }
+      .pill .ic { width: 43px; height: 43px; border-radius: 50%; background: var(--neon); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+      .pill .ic svg { width: 26px; height: 26px; }
+      .pill.red { background: var(--red); color: #fff; }
+      .pill.red .ic { background: #fff; }
+
+      /* CTA beg kuning: bottom-left, pill at top 1250 centred ~x300, arrow under it */
+      #begWrap { position: absolute; left: 300px; top: 1250px; width: 0; }
+      #begPill { position: absolute; left: -210px; width: 420px; text-align: center; }
+      #begPill span { display: inline-block; background: var(--yellow); color: #111; font-family: "Anton", sans-serif; font-size: 40px; text-transform: uppercase;
+                      padding: 8px 26px 12px; border-radius: 12px; box-shadow: 0 6px 0 rgba(0,0,0,0.7); white-space: nowrap; }
+      #begArrow { position: absolute; left: -40px; top: 92px; width: 80px; height: 110px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.34" data-width="1080" data-height="1920" data-fps="60">
+      <!-- original edited video: not cut, no zoom, no flash -->
+      <video id="v0" class="clip" src="assets/video/src.mp4" data-start="0" data-duration="34.34" data-media-start="0" muted playsinline></video>
+
+      <!-- HOOK: sentence 1, visible from frame 0 -->
+      <div id="gHook" class="layer clip" data-start="0" data-duration="5.381">
+        <div id="hook">
+          <div id="hl" class="hl">Set 30 minit je<br /><span class="l2">terus kering!</span></div>
+          <div><span id="subhook">Baju lembab pun kering</span></div>
+        </div>
+      </div>
+
+      <!-- PILL GROUPS -->
+      <div id="grp1" class="layer clip" data-start="5.381" data-duration="3.44"><div class="pills">
+        <span class="pill" id="a1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SUHU LOCK 48&deg;C</span>
+        <span class="pill" id="a2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MACAM JEMUR KAT LUAR</span>
+      </div></div>
+      <div id="grp2" class="layer clip" data-start="8.82" data-duration="2.88"><div class="pills">
+        <span class="pill" id="b1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>SUHU TETAP KONSISTEN</span>
+      </div></div>
+      <div id="grp3" class="layer clip" data-start="11.7" data-duration="5.46"><div class="pills">
+        <span class="pill" id="c1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>MAKSIMUM 120 MINIT</span>
+        <span class="pill" id="c2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>AUTO OFF SENDIRI</span>
+      </div></div>
+      <div id="grp4" class="layer clip" data-start="17.16" data-duration="1.14"><div class="pills">
+        <span class="pill" id="d1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M17 3 L7 17 H14 L12 27 L23 12 H16 Z" fill="#111"/></svg></span>MUDAH SANGAT</span>
+      </div></div>
+      <div id="grp5" class="layer clip" data-start="18.3" data-duration="6.66"><div class="pills">
+        <span class="pill" id="e1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>BAJU</span>
+        <span class="pill" id="e2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>KASUT</span>
+        <span class="pill" id="e3"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>STOKIN</span>
+        <span class="pill" id="e4"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>TOPI</span>
+        <span class="pill" id="e5"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>HELMET KEPAM</span>
+      </div></div>
+      <div id="grp6" class="layer clip" data-start="24.96" data-duration="3.86"><div class="pills">
+        <span class="pill" id="f1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>PAKAI DALAM RUMAH</span>
+        <span class="pill" id="f2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>BAWA PERGI TRAVEL</span>
+      </div></div>
+      <div id="grp7" class="layer clip" data-start="28.82" data-duration="2.46"><div class="pills">
+        <span class="pill" id="g1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>HARGA TENGAH MURAH</span>
+        <span class="pill red" id="g2"><span class="ic"><svg viewBox="0 0 30 30"><path d="M15 3 L28 26 H2 Z" fill="#ff3b30"/><rect x="13.5" y="10" width="3" height="9" rx="1.5" fill="#fff"/><circle cx="15" cy="22" r="1.8" fill="#fff"/></svg></span>RUGI TAK GRAB</span>
+      </div></div>
+      <div id="grp8" class="layer clip" data-start="31.28" data-duration="3.06"><div class="pills">
+        <span class="pill" id="h1"><span class="ic"><svg viewBox="0 0 30 30"><path d="M6 15 l6 6 l12-13" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CHECK OUT TERUS</span>
+      </div></div>
+
+      <!-- CTA beg kuning (VO: "tekan beg kuning") -->
+      <div id="gBeg" class="layer clip" data-start="32.68" data-duration="1.66">
+        <div id="begWrap">
+          <div id="begPill"><span>Tekan beg kuning</span></div>
+          <svg id="begArrow" viewBox="0 0 80 110"><path d="M40 6 V78" stroke="#ffd400" stroke-width="16" stroke-linecap="round"/><path d="M12 62 L40 96 L68 62" fill="none" stroke="#ffd400" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+
+      <!-- AUDIO: original VO 100% untouched; SFX always below VO -->
+      <audio id="vo" src="assets/vo.m4a" data-start="0" data-duration="34.34" data-volume="1"></audio>
+      
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const pop = (s, t) => tl.from(s, { scale: 0.3, opacity: 0, duration: 0.28, ease: "back.out(2.4)" }, t);
+
+      /* hook: zoom in from frame 0 + 0.3s screen shake; sub-hook enters from the left on "Boleh", pulses */
+      tl.fromTo("#hl", { scale: 1.7 }, { scale: 1, duration: 0.35, ease: "power4.out" }, 0);
+      tl.fromTo("#v0", { x: 0, y: 0 }, { x: 14, y: -8, duration: 0.05, repeat: 5, yoyo: true, ease: "none", immediateRender: false }, 0);
+      tl.set("#v0", { x: 0, y: 0 }, 0.31);
+      tl.from("#subhook", { x: -900, duration: 0.3, ease: "power3.out" }, 1.28);
+      tl.to("#subhook", { scale: 1.08, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 1.62);
+
+      /* pills: each appears exactly on its word */
+      [["#a1", 5.5], ["#a2", 7.74], ["#b1", 10.24], ["#c1", 13.58], ["#c2", 16.34], ["#d1", 17.16], ["#e1", 19.14], ["#e2", 21.24], ["#e3", 21.78], ["#e4", 22.7], ["#e5", 23.92], ["#f1", 25.88], ["#f2", 27.48], ["#g1", 29.26], ["#g2", 30.42], ["#h1", 31.86]].forEach(([s, t]) => pop(s, t));
+
+      /* beg kuning */
+      pop("#begPill span", 32.68);
+      tl.from("#begArrow", { opacity: 0, duration: 0.15 }, 32.86);
+      tl.to("#begArrow", { y: 22, duration: 0.3, yoyo: true, repeat: 9, ease: "sine.inOut" }, 32.86);
+
+      /* explicit clip visibility (render-path independent) */
+      document.querySelectorAll("#root [data-start]:not(video):not(audio)").forEach((el) => {
+        const st = parseFloat(el.dataset.start), du = parseFloat(el.dataset.duration);
+        tl.set(el, { visibility: st > 0 ? "hidden" : "visible" }, 0);
+        if (st > 0) tl.set(el, { visibility: "visible" }, st);
+        if (st + du < 34.34 - 0.001) tl.set(el, { visibility: "hidden" }, st + du);
+      });
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
